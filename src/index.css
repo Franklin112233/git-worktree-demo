@@ -1243,3 +1243,150 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================
+   FAQ / ACCORDION
+   ======================================== */
+.faq {
+  padding: var(--space-24) 0;
+  background: var(--color-bg-elevated);
+}
+
+.faq__list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Accordion item */
+.faq__item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.faq__item:hover {
+  border-color: var(--color-border-hover);
+}
+
+.faq__item--open {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-glow);
+}
+
+/* Question button */
+.faq__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.faq__question:hover {
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.faq__question-text {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Chevron icon */
+.faq__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+.faq__item--open .faq__icon {
+  background: var(--color-primary-glow);
+  color: var(--color-primary-light);
+}
+
+.faq__chevron {
+  transition: transform var(--transition-base);
+}
+
+.faq__item--open .faq__chevron {
+  transform: rotate(180deg);
+}
+
+/* Answer panel — CSS grid trick for smooth height animation */
+.faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-slow);
+}
+
+.faq__item--open .faq__answer {
+  grid-template-rows: 1fr;
+}
+
+.faq__answer-text {
+  overflow: hidden;
+  padding: 0 var(--space-6) 0;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  font-size: var(--text-sm);
+  transition: padding var(--transition-slow);
+}
+
+.faq__item--open .faq__answer-text {
+  padding: 0 var(--space-6) var(--space-5);
+}
+
+/* FAQ footer CTA */
+.faq__footer {
+  max-width: 780px;
+  margin: var(--space-10) auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+}
+
+.faq__footer-text {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 580px) {
+  .faq__footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .faq__question {
+    padding: var(--space-4) var(--space-4);
+  }
+
+  .faq__question-text {
+    font-size: var(--text-sm);
+  }
+}
